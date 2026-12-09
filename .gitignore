@@ -1,0 +1,17 @@
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Build outputs and dependencies
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+dist/
+coverage/
+uploads/

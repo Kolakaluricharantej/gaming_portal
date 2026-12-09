@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ArenaX: Start MongoDB",
+      "type": "shell",
+      "command": "docker",
+      "args": ["compose", "up", "-d"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "ArenaX: Start backend",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}\\backend\\src" },
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "arenax-backend-startup",
+          "pattern": [{ "regexp": "^(ARENAX_TASK_DIAGNOSTIC_SENTINEL)$", "message": 1 }],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^.*starting.*$",
+            "endsPattern": "^Server running on port 5000$"
+          }
+        }
+      ],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "ArenaX: Start frontend",
+      "type": "shell",
+      "command": "npm.cmd",
+      "args": ["run", "dev"],
+      "options": { "cwd": "${workspaceFolder}\\frontend" },
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "arenax-frontend-startup",
+          "pattern": [{ "regexp": "^(ARENAX_TASK_DIAGNOSTIC_SENTINEL)$", "message": 1 }],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^.*next dev.*$",
+            "endsPattern": "^.*http://localhost:3000.*$"
+          }
+        }
+      ],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "ArenaX: Open website",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$deadline = (Get-Date).AddSeconds(90); do { $client = New-Object System.Net.Sockets.TcpClient; try { $client.Connect('127.0.0.1', 3000); Start-Process 'http://localhost:3000'; exit 0 } catch {} finally { $client.Dispose() }; Start-Sleep -Seconds 1 } while ((Get-Date) -lt $deadline); Write-Error 'Next.js did not start on port 3000 within 90 seconds.'; exit 1"
+      ],
+      "problemMatcher": [],
+      "presentation": { "reveal": "never" }
+    },
+    {
+      "label": "ArenaX: Start app servers and open browser",
+      "dependsOn": [
+        "ArenaX: Start backend",
+        "ArenaX: Start frontend",
+        "ArenaX: Open website"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "ArenaX: Start everything and open browser",
+      "dependsOn": [
+        "ArenaX: Start MongoDB",
+        "ArenaX: Start app servers and open browser"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": []
+    }
+  ]
+}

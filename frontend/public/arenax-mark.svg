@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">ArenaX</title>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5360"/><stop offset="1" stop-color="#8b1426"/></linearGradient></defs>
+  <path fill="#0b0c10" d="M0 0h128v128H0z"/>
+  <path fill="url(#g)" d="M64 9 119 39v50l-55 30L9 89V39zm0 19L27 48v32l37 20 37-20V48z"/>
+  <path fill="#f7f7f8" d="m42 79 22-41 22 41H71l-7-14-7 14z"/>
+  <path fill="#c6f36b" d="M57 86h14v8H57z"/>
+</svg>
